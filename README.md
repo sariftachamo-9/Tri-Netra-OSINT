@@ -41,11 +41,11 @@ When running locally, open the following endpoints in your browser:
     <tr>
       <td width="50%">
         <h4 align="center">Command Dashboard</h4>
-        <img src="static/tri_netra_logo.png" alt="Dashboard" width="100%" />
+        <img src="static/tri%20netra%20dashboard.png" alt="Dashboard" width="100%" />
       </td>
       <td width="50%">
-        <h4 align="center">Entity Link Graph</h4>
-        <img src="static/tri_netra_logo.png" alt="Entity Graph" width="100%" />
+        <h4 align="center">Module Registry & Intelligence</h4>
+        <img src="static/tri%20netra%20modules.png" alt="Module Registry" width="100%" />
       </td>
     </tr>
   </table>
