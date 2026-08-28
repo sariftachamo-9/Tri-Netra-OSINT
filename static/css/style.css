@@ -65,6 +65,19 @@ body {
     -webkit-text-fill-color: transparent;
 }
 
+.brand-logo {
+    height: 38px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 10px rgba(0, 242, 254, 0.4));
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.brand:hover .brand-logo {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 14px rgba(0, 242, 254, 0.7));
+}
+
 .brand-icon {
     font-size: 1.6rem;
     filter: drop-shadow(0 0 8px rgba(0, 242, 254, 0.5));

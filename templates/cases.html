@@ -4,14 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Case Locker — Tri-Netra OSINT</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='tri_netra_logo.png') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
     <nav class="navbar">
-        <div class="brand">
-            <span class="brand-icon">👁️</span>
+        <a href="/" class="brand" style="text-decoration: none;">
+            <img src="{{ url_for('static', filename='tri_netra_logo.png') }}" alt="Tri-Netra Logo" class="brand-logo">
             <span>Tri-Netra Cases</span>
-        </div>
+        </a>
         <ul class="nav-links">
             <li><a href="/">Dashboard</a></li>
             <li><a href="/cases" class="active">Cases</a></li>

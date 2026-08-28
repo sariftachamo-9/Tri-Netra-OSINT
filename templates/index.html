@@ -1,18 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tri-Netra OSINT — Advanced Platform</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='tri_netra_logo.png') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
 </head>
+
 <body>
     <nav class="navbar">
-        <div class="brand">
-            <span class="brand-icon">👁️</span>
-            <span>Tri-Netra OSINT PRO</span>
-        </div>
+        <a href="/" class="brand" style="text-decoration: none;">
+            <img src="{{ url_for('static', filename='tri_netra_logo.png') }}" alt="Tri-Netra Logo" class="brand-logo">
+            <span>Tri-Netra OSINT</span>
+        </a>
         <ul class="nav-links">
             <li><a href="/" class="active">Dashboard</a></li>
             <li><a href="/cases">Cases</a></li>
@@ -24,10 +27,12 @@
         <!-- Hero Section -->
         <section class="hero-section">
             <h1 class="hero-title">Next-Gen Intelligence & Link Recon Platform</h1>
-            <p class="hero-subtitle">Investigate Domain, IP, Email, Username, Hash, Onion URL, or Crypto Addresses instantly.</p>
-            
+            <p class="hero-subtitle">Investigate Domain, IP, Email, Username, Hash, Onion URL, or Crypto Addresses
+                instantly.</p>
+
             <form id="search-form" class="search-box">
-                <input type="text" id="target-input" class="search-input" placeholder="Enter target (e.g. example.com, 8.8.8.8, admin@domain.com, btc_address)..." required>
+                <input type="text" id="target-input" class="search-input"
+                    placeholder="Enter target (e.g. example.com, 8.8.8.8, admin@domain.com, btc_address)..." required>
                 <button type="submit" class="btn-primary">
                     <span>Scan Target</span>
                 </button>
@@ -85,10 +90,13 @@
     </main>
 
     <!-- Active Scan Modal -->
-    <div id="active-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); z-index: 1000; align-items: center; justify-content: center;">
+    <div id="active-modal"
+        style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); z-index: 1000; align-items: center; justify-content: center;">
         <div class="glass-card" style="width: 500px; text-align: center;">
             <h3 style="margin-bottom: 1rem;">Executing Intelligence Pipeline</h3>
-            <p id="modal-target" style="color: var(--accent-cyan); font-family: monospace; font-size: 1.2rem; margin-bottom: 1.5rem;"></p>
+            <p id="modal-target"
+                style="color: var(--accent-cyan); font-family: monospace; font-size: 1.2rem; margin-bottom: 1.5rem;">
+            </p>
             <div class="progress-container" style="margin-bottom: 1rem;">
                 <div id="modal-pbar" class="progress-bar"></div>
             </div>
@@ -102,4 +110,5 @@
 
     <script src="{{ url_for('static', filename='js/app.js') }}"></script>
 </body>
+
 </html>

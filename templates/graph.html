@@ -4,15 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Entity Link Graph — Tri-Netra OSINT</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='tri_netra_logo.png') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.26.0/cytoscape.min.js"></script>
 </head>
 <body>
     <nav class="navbar">
-        <div class="brand">
-            <span class="brand-icon">👁️</span>
+        <a href="/" class="brand" style="text-decoration: none;">
+            <img src="{{ url_for('static', filename='tri_netra_logo.png') }}" alt="Tri-Netra Logo" class="brand-logo">
             <span>Tri-Netra Graph</span>
-        </div>
+        </a>
         <ul class="nav-links">
             <li><a href="/">Dashboard</a></li>
             <li><a href="/cases">Cases</a></li>
