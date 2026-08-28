@@ -1,99 +1,167 @@
-# 👁️ Tri-Netra — Advanced OSINT Intelligence Platform
+<div align="center">
 
-**Tri-Netra** is a next-generation OSINT (Open Source Intelligence) platform that unifies multi-format target investigation, live intelligence streaming, entity relationship graphing, and profile image analysis into a single, self-contained system.
+  <img src="static/tri_netra_logo.png" alt="Tri-Netra Logo" width="160" />
+
+  # 👁️ Tri-Netra OSINT
+  ### *Advanced Open-Source Intelligence & Threat Investigation Platform*
+
+  [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+  [![Flask Framework](https://img.shields.io/badge/Flask-3.x-000000.svg?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+  [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
+  [![Platform: Cross-Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-orange.svg?style=for-the-badge)](https://github.com/sariftachamo-9/Tri-Netra-OSINT)
+  [![Intelligence Modules](https://img.shields.io/badge/Modules-9%20Active-00f2fe.svg?style=for-the-badge)](#-osint-modules)
+
+  <p align="center">
+    <b>Tri-Netra</b> is a unified OSINT platform combining multi-format target recon, live SSE streaming, entity relationship graphs, and automated cross-platform image fingerprinting into a single interface.
+  </p>
+
+  [Explore Web App](#-quick-access) • [Features](#-features) • [Installation](#-installation-guide) • [API Docs](#-rest-api-reference) • [Roadmap](#-roadmap)
+
+</div>
 
 ---
 
 ## 📌 Quick Access
 
-Run the platform locally and open:
+When running locally, open the following endpoints in your browser:
 
-| Interface | URL |
-|---|---|
-| **Web Dashboard** | [http://127.0.0.1:5000](http://127.0.0.1:5000) |
-| **Cases** | [http://127.0.0.1:5000/cases](http://127.0.0.1:5000/cases) |
-| **Module Registry** | [http://127.0.0.1:5000/modules](http://127.0.0.1:5000/modules) |
-| **REST API Health** | [http://127.0.0.1:5000/api/v1/health](http://127.0.0.1:5000/api/v1/health) |
+| Interface | URL | Description |
+|---|---|---|
+| **🌐 Web Dashboard** | [http://127.0.0.1:5000](http://127.0.0.1:5000) | Primary recon launchpad & live stream monitor |
+| **📁 Case Locker** | [http://127.0.0.1:5000/cases](http://127.0.0.1:5000/cases) | Investigation grouping & tag management |
+| **🧩 Module Registry** | [http://127.0.0.1:5000/modules](http://127.0.0.1:5000/modules) | Active intelligence modules & supported target types |
+| **🩺 Health API** | [http://127.0.0.1:5000/api/v1/health](http://127.0.0.1:5000/api/v1/health) | REST API health & telemetry endpoint |
+
+---
+
+## 📸 Screenshots
+
+<div align="center">
+  <table>
+    <tr>
+      <td width="50%">
+        <h4 align="center">Command Dashboard</h4>
+        <img src="static/tri_netra_logo.png" alt="Dashboard" width="100%" />
+      </td>
+      <td width="50%">
+        <h4 align="center">Entity Link Graph</h4>
+        <img src="static/tri_netra_logo.png" alt="Entity Graph" width="100%" />
+      </td>
+    </tr>
+  </table>
+</div>
 
 ---
 
 ## ⚡ Features
 
-- **Multi-Format Input Support:** Auto-classifies email, username, domain, IP (v4/v6), URL, .onion, crypto wallets (BTC/ETH/SOL), MD5/SHA256 hash, phone number.
-- **Parallel Module Execution:** All compatible OSINT modules run concurrently via async/await.
-- **Live SSE Streaming:** Real-time progress updates via Server-Sent Events while investigation runs.
-- **Image Intelligence Pipeline:** Downloads social profile avatars, extracts EXIF metadata, computes perceptual hashes (pHash) for cross-platform identity fingerprinting, and generates reverse image search links.
-- **Dark Web Reconnaissance:** Ahmia.fi search for .onion mentions of the target.
-- **Entity Relationship Graph:** Interactive Cytoscape.js visualization of discovered entities and their relationships.
-- **Case Management:** Group multiple investigations under named cases.
-- **Risk Scoring:** Composite risk score (0–100) calculated from finding severity and source confidence.
-
----
-
-## 🛠️ Technology Stack
-
-| Layer | Technology |
-|---|---|
-| **Backend / API** | Python 3.10+, Flask 3.x, Flask-CORS |
-| **Async Engine** | asyncio, aiohttp, threading |
-| **Database** | SQLite via SQLAlchemy 2.x |
-| **Frontend** | HTML5, Vanilla CSS, JavaScript, Cytoscape.js |
-| **Image Analysis** | Pillow, imagehash |
-| **CLI** | Click, Rich |
+- 🎯 **Multi-Format Input Classification:** Auto-detects emails, usernames, domains, IPv4/IPv6, onion URLs, Bitcoin/Ethereum/Solana addresses, hashes (MD5/SHA256), and phone numbers.
+- ⚡ **Concurrent Intelligence Pipeline:** Asynchronous parallel execution of all compatible modules via `asyncio.gather()`.
+- 📡 **Real-Time SSE Streaming:** Live progress updates and finding feeds streamed directly to your browser via Server-Sent Events.
+- 🖼️ **Image Intelligence & Perceptual Hashing:** Downloads avatars discovered across 100+ social platforms, computes perceptual hashes (`pHash`) to correlate reused profiles, extracts EXIF metadata, and builds reverse image search queries.
+- 🧅 **Dark Web Intelligence:** Scours Tor hidden services via the Ahmia engine for mention traces and `.onion` links.
+- 🕸️ **Interactive Entity Link Graphs:** Dynamic node and edge relationship rendering powered by Cytoscape.js.
+- 📊 **Dynamic Risk Scoring:** Composite risk rating (0–100) calculated from finding severities, source weights, and confidence levels.
+- 📋 **Comprehensive Reporting:** Instant one-click exports in **HTML** (dark-themed printable document), **JSON** (full structured schema), and **CSV** (spreadsheet-ready).
 
 ---
 
 ## 🏗️ Architecture
 
 ```text
-Browser / CLI
-      │
-      ▼
-Flask REST API  (:5000)
-      │
-      ├── POST /api/v1/investigations  ──► IntelligenceEngine
-      │                                         │
-      │                                    asyncio.gather()
-      │                                    ┌────┴────────────────────────────────┐
-      │                                    ▼                                     ▼
-      │                              Stage 1: Compatible modules           Stage 2: ImageIntel
-      │                              (DNS, WHOIS, Social, Breach,          (pHash, EXIF on
-      │                               Threat, Crypto, Darkweb, EXIF)       avatar URLs found
-      │                                         │                           in Stage 1)
-      │                                         ▼
-      │                                  SQLite Database
-      │                          (investigations, findings, entities,
-      │                           entity_relationships, cases, cache)
-      │
-      ├── GET /api/v1/investigations/<id>/stream  ──► SSE Live Updates
-      └── GET /api/v1/investigations/<id>/graph   ──► Cytoscape.js
+                                 User Interface
+                    (Web Dashboard / Click CLI / REST API)
+                                       │
+                                       ▼
+                   ┌────────────────────────────────────────┐
+                   │       Flask Application (:5000)        │
+                   │    Routing, SSE Streaming, REST API    │
+                   └───────────────────┬────────────────────┘
+                                       │
+                                       ▼
+                   ┌────────────────────────────────────────┐
+                   │           IntelligenceEngine           │
+                   │    Input Classifier & Orchestrator     │
+                   └───────────────────┬────────────────────┘
+                                       │
+                ┌──────────────────────┴──────────────────────┐
+                ▼                                             ▼
+    ┌─────────────────────────┐                   ┌─────────────────────────┐
+    │     Stage 1 Modules     │                   │     Stage 2 Modules     │
+    │  (Concurrent asyncio)   │                   │    (Cross-Correlated)   │
+    ├─────────────────────────┤                   ├─────────────────────────┤
+    │ • DNS & Subdomains      │                   │ • Image Intelligence    │
+    │ • WHOIS & IP Geo        │                   │ • EXIF Metadata Engine  │
+    │ • Social Footprint      │─────────┐         │ • pHash Identity Match  │
+    │ • Breach Data (HIBP)    │         │avatars  │ • Reverse Search Engine │
+    │ • Threat Intel (VT)     │         └────────►│                         │
+    │ • Crypto Tracer         │                   └─────────────────────────┘
+    │ • Dark Web Recon        │                                │
+    └───────────┬─────────────┘                                │
+                │                                              │
+                └──────────────────────┬───────────────────────┘
+                                       │
+                                       ▼
+                   ┌────────────────────────────────────────┐
+                   │            SQLite Database             │
+                   │  (Investigations, Findings, Entities,  │
+                   │    Relationships, Cases, DB Cache)     │
+                   └───────────────────┬────────────────────┘
+                                       │
+                         ┌─────────────┴─────────────┐
+                         ▼                           ▼
+            ┌─────────────────────────┐ ┌─────────────────────────┐
+            │  Cytoscape Link Graph   │ │   Report Generator      │
+            │  Interactive Web Nodes  │ │   HTML / JSON / CSV     │
+            └─────────────────────────┘ └─────────────────────────┘
 ```
 
 ---
 
 ## 📦 OSINT Modules
 
-| Module | ID | Supported Inputs | Sources |
+| Module | Identifier | Supported Targets | Primary Sources |
 |---|---|---|---|
-| Passive DNS & Subdomain | `dns_subdomain` | domain, url | Cloudflare DoH, crt.sh |
-| WHOIS & IP Intelligence | `whois_ip` | domain, ipv4, ipv6, url | RDAP, ip-api, Shodan (API key optional) |
-| Social Footprint | `social_footprint` | username, email | 100+ platforms (GitHub, Reddit, HN, Chess.com, Lichess, Keybase, …) |
-| Data Breach Intelligence | `breach_intel` | email, username, domain | HaveIBeenPwned (API key optional), DeHashed (API key optional) |
-| Threat Intelligence | `threat_intel` | domain, ipv4, url, md5_hash, sha256_hash | VirusTotal (API key optional), AbuseIPDB (API key optional) |
-| Crypto Tracer | `crypto_tracer` | crypto_btc, crypto_eth, crypto_sol | Blockchain.info, Etherscan (API key optional), Solana Beach |
-| Dark Web Recon | `darkweb_search` | username, domain, email, onion_url | Ahmia.fi |
-| GEOINT & EXIF | `geoint_exif` | url | Pillow EXIF extraction |
-| Profile Image Intel | `image_intel` | username, email | Injected avatar URLs from social_footprint (pHash, EXIF, reverse search links) |
+| **Passive DNS & Subdomains** | `dns_subdomain` | Domain, URL | Cloudflare DNS over HTTPS (DoH), crt.sh Logs |
+| **WHOIS & IP Intelligence** | `whois_ip` | Domain, IPv4, IPv6, URL | RDAP, ip-api, Shodan (Optional API Key) |
+| **Social Footprint** | `social_footprint` | Username, Email | 100+ platforms (GitHub, Reddit, Keybase, Chess.com, HackerNews, …) |
+| **Data Breach Recon** | `breach_intel` | Email, Username, Domain | HaveIBeenPwned & DeHashed databases |
+| **Threat Intelligence** | `threat_intel` | Domain, IPv4, URL, Hashes | VirusTotal & AbuseIPDB APIs |
+| **Cryptocurrency Tracer** | `crypto_tracer` | BTC, ETH, SOL Wallets | Blockchain.info, Etherscan, Solana Beach |
+| **Dark Web & Onion Recon** | `darkweb_search` | Username, Domain, Email, Onion | Ahmia Tor Search Engine |
+| **GEOINT & Metadata** | `geoint_exif` | Image URL | Pillow EXIF Parser & GPS extraction |
+| **Profile Image Intelligence** | `image_intel` | Username, Email | Perceptual hashing (`pHash`), Google Lens, Yandex, TinEye |
 
 ---
 
-## 🚀 Installation & Setup
+## 🛠️ Technology Stack
+
+| Component | Technologies |
+|---|---|
+| **Backend Framework** | Python 3.10+, Flask 3.x, Flask-CORS |
+| **Asynchronous Engine** | `asyncio`, `aiohttp`, Python Multi-Threading |
+| **Database & ORM** | SQLite, SQLAlchemy 2.0+ (Thread-safe Scoped Sessions) |
+| **Frontend Dashboard** | Modern Vanilla HTML5, CSS3 Glassmorphism, ES6 JavaScript |
+| **Graph Visualization** | Cytoscape.js (CoSE physics engine) |
+| **Image & EXIF Processing** | Pillow, OpenCV, ImageHash |
+| **Terminal CLI** | Click, Rich Console & Progress Tables |
+
+---
+
+## 🚀 Installation Guide
 
 ### Prerequisites
-- **Python:** 3.10 or newer
-- **pip** and **venv**
+- Python **3.10** or higher
+- Git
+- `pip` & `venv`
 
-### 1. Create Virtual Environment
+### 1. Clone Repository
+```bash
+git clone https://github.com/sariftachamo-9/Tri-Netra-OSINT.git
+cd Tri-Netra-OSINT
+```
+
+### 2. Set Up Virtual Environment
 
 **Windows PowerShell:**
 ```powershell
@@ -107,213 +175,204 @@ python3 -m venv venv
 source venv/bin/activate
 ```
 
-### 2. Install Dependencies
+### 3. Install Dependencies
 ```bash
 pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 3. Configure API Keys (Optional)
+### 4. Initialize Database
+```bash
+python cli.py init-db
+```
 
-Create a `.env` file in the project root (never commit to version control):
+### 5. Environment Configuration (Optional)
+Create a `.env` file in the root directory to enable external API modules:
 
 ```env
-# Optional — enhances specific modules
+# OSINT Provider API Keys
 SHODAN_API_KEY=your-shodan-key
-VIRUSTOTAL_API_KEY=your-vt-key
-HIBP_API_KEY=your-hibp-key
+VIRUSTOTAL_API_KEY=your-virustotal-key
+HIBP_API_KEY=your-haveibeenpwned-key
 DEHASHED_EMAIL=your-dehashed-email
-DEHASHED_API_KEY=your-dehashed-key
+DEHASHED_API_KEY=your-dehashed-api-key
 ABUSEIPDB_API_KEY=your-abuseipdb-key
+ETHERSCAN_API_KEY=your-etherscan-key
 CENSYS_API_ID=your-censys-id
 CENSYS_API_SECRET=your-censys-secret
-ETHERSCAN_API_KEY=your-etherscan-key
 
-# Optional — Tor proxy for .onion resolution
+# Tor Proxy (Optional)
 TOR_PROXY=socks5://127.0.0.1:9050
 
-# Security
-SECRET_KEY=replace-with-a-random-secret
+# Platform Secrets
+SECRET_KEY=super-secret-tri-netra-key
 ```
 
 ---
 
-## 💻 Running Tri-Netra
+## 💻 Usage Instructions
 
-### Web Dashboard
+### Running the Web Platform
 ```bash
 python app.py
-# Open http://127.0.0.1:5000
 ```
-
-### Command Line
-```bash
-# Scan a target
-python cli.py scan --target john@example.com
-
-# List available modules
-python cli.py modules
-```
+Open [http://127.0.0.1:5000](http://127.0.0.1:5000) in your web browser.
 
 ---
 
-## 📁 Project Structure
+### Command-Line Interface (CLI)
 
-```text
-advanced/
-├── app.py                  # Flask web application & REST API
-├── cli.py                  # Click-based terminal interface
-├── requirements.txt        # Python dependencies
-├── core/
-│   ├── config.py           # Unified configuration (env vars + dataclasses)
-│   ├── database.py         # SQLAlchemy ORM models
-│   ├── engine.py           # Async intelligence engine & orchestration
-│   ├── input_classifier.py # Regex-based input type detection
-│   ├── risk_engine.py      # Severity-weighted risk scoring
-│   └── graph_engine.py     # Cytoscape graph element builder
-├── modules/
-│   ├── base_module.py      # Abstract BaseModule class
-│   ├── dns_subdomain.py    # Passive DNS & crt.sh
-│   ├── whois_ip.py         # WHOIS, RDAP, IP geo & reputation
-│   ├── social_footprint.py # 100+ platform username/email checks
-│   ├── breach_intel.py     # HIBP & DeHashed breach lookup
-│   ├── threat_intel.py     # VirusTotal & AbuseIPDB
-│   ├── crypto_tracer.py    # Bitcoin, Ethereum, Solana tracing
-│   ├── darkweb_search.py   # Ahmia .onion search
-│   ├── geoint_exif.py      # Image URL EXIF extraction
-│   └── image_intel.py      # Avatar pHash & reverse image search
-├── templates/
-│   ├── index.html          # Main dashboard
-│   ├── cases.html          # Case management
-│   ├── modules.html        # Module registry
-│   └── graph.html          # Cytoscape entity graph
-├── static/
-│   ├── css/style.css       # Dark glassmorphism UI
-│   └── js/
-│       ├── app.js          # Dashboard logic + SSE consumer
-│       └── graph.js        # Cytoscape graph renderer
-├── data/                   # SQLite database (auto-created)
-├── reports/                # Generated reports directory
-└── uploads/                # Uploaded files directory
+#### 1. Scan a Target and Wait for Results
+```bash
+python cli.py scan --target user@domain.com
+```
+
+#### 2. Launch Investigation with Custom Modules & Export
+```bash
+python cli.py investigate start target_username --modules social_footprint --modules image_intel --wait --report html -o report.html
+```
+
+#### 3. Check Investigation Status
+```bash
+python cli.py investigate status <investigation-uuid>
+```
+
+#### 4. List All Investigations
+```bash
+python cli.py investigate list --limit 10
+```
+
+#### 5. Generate Reports on Past Scans
+```bash
+# Export as HTML
+python cli.py investigate report <investigation-uuid> --format html -o analysis.html
+
+# Export as JSON
+python cli.py investigate report <investigation-uuid> --format json -o data.json
+
+# Export as CSV
+python cli.py investigate report <investigation-uuid> --format csv -o table.csv
+```
+
+#### 6. Manage Cases
+```bash
+# Create a new case
+python cli.py cases create --name "Operation Phoenix" --description "Domain tracking"
+
+# List cases
+python cli.py cases list
 ```
 
 ---
 
 ## 🌐 REST API Reference
 
-### Health Check
-```
-GET /api/v1/health
-```
+| Method | Route | Description |
+|---|---|---|
+| `GET` | `/api/v1/health` | Service health status & app metadata |
+| `GET` | `/api/v1/investigations` | List investigations (supports `?status=`, `?limit=`, `?offset=`) |
+| `POST` | `/api/v1/investigations` | Start a new scan (`{"target": "...", "modules": [...]}`) |
+| `GET` | `/api/v1/investigations/<id>` | Full detailed findings and entity links |
+| `GET` | `/api/v1/investigations/<id>/status` | Quick progress percentage and count poll |
+| `GET` | `/api/v1/investigations/<id>/stream` | Server-Sent Events (SSE) live progress stream |
+| `GET` | `/api/v1/investigations/<id>/graph` | Cytoscape graph nodes and relationship edges |
+| `GET` | `/api/v1/investigations/<id>/report` | Download report (`?format=html\|json\|csv`) |
+| `GET` | `/api/v1/modules` | List all registered OSINT modules |
+| `GET` | `/api/v1/cases` | List all investigation cases |
+| `POST` | `/api/v1/cases` | Create a new investigation case |
 
-### Investigations
+---
 
-#### Create Investigation
-```
-POST /api/v1/investigations
-Content-Type: application/json
+## 📁 Project Structure
 
-{
-  "target": "john@example.com",
-  "case_id": "optional-case-uuid",
-  "modules": ["social_footprint", "breach_intel"],
-  "tags": ["phishing", "urgent"]
-}
-
-Response 201:
-{
-  "status": "success",
-  "investigation_id": "uuid-here",
-  "message": "Investigation launched for john@example.com"
-}
-```
-
-#### List Investigations
-```
-GET /api/v1/investigations
-
-Response:
-{
-  "status": "success",
-  "total": 5,
-  "data": [
-    {
-      "id": "uuid",
-      "target": "john@example.com",
-      "input_type": "email",
-      "status": "completed",
-      "progress": 100,
-      "risk_score": 45.5,
-      "created_at": "2026-08-28T10:00:00"
-    }
-  ]
-}
-```
-
-#### Live Progress Stream (SSE)
-```
-GET /api/v1/investigations/<investigation_id>/stream
-Accept: text/event-stream
-
-Events: progress | completed | error
-```
-
-#### Entity Graph
-```
-GET /api/v1/investigations/<investigation_id>/graph
-
-Response:
-{
-  "status": "success",
-  "graph": {
-    "nodes": [...],
-    "edges": [...]
-  }
-}
-```
-
-### Modules
-```
-GET /api/v1/modules
-```
-
-### Cases
-```
-GET  /api/v1/cases
-POST /api/v1/cases   { "name": "Case Name", "description": "..." }
+```text
+Tri-Netra-OSINT/
+├── app.py                     # Flask web server, API routing & SSE streaming
+├── cli.py                     # Rich-powered terminal command-line interface
+├── requirements.txt           # Python dependency requirements
+├── core/
+│   ├── config.py              # Centralized environment configuration
+│   ├── database.py            # SQLAlchemy database models (Cases, Findings, Entities)
+│   ├── engine.py              # Multi-stage asynchronous intelligence engine
+│   ├── graph_engine.py        # Cytoscape graph serialization builder
+│   ├── input_classifier.py    # Target classification engine (Regex & Heuristics)
+│   ├── reporter.py            # Multi-format report builder (HTML, JSON, CSV)
+│   └── risk_engine.py         # Severity-weighted threat risk scoring
+├── modules/
+│   ├── base_module.py         # Abstract base class for intelligence modules
+│   ├── breach_intel.py        # HaveIBeenPwned & DeHashed credential leaks
+│   ├── crypto_tracer.py       # BTC, ETH, and SOL blockchain transactions
+│   ├── darkweb_search.py      # Ahmia Tor search engine crawler
+│   ├── dns_subdomain.py       # Cloudflare DoH & crt.sh Certificate Logs
+│   ├── geoint_exif.py         # Image URL EXIF extraction & geolocation
+│   ├── image_intel.py         # Perceptual hash (pHash) & avatar correlator
+│   ├── social_footprint.py    # 100+ platform username / profile reconnaissance
+│   ├── threat_intel.py        # VirusTotal & AbuseIPDB malicious IP/domain scorer
+│   └── whois_ip.py            # RDAP, WHOIS & Geolocation intelligence
+├── templates/
+│   ├── index.html             # Command dashboard template
+│   ├── cases.html             # Case locker template
+│   ├── graph.html             # Cytoscape entity link graph template
+│   └── modules.html           # Registered modules inspector template
+├── static/
+│   ├── tri_netra_logo.png     # Transparent platform brand logo & favicon
+│   ├── css/
+│   │   └── style.css          # Glassmorphism dark-mode UI stylesheet
+│   └── js/
+│       ├── app.js             # Client dashboard logic, SSE handler & modals
+│       └── graph.js           # Cytoscape entity graph renderer
+├── data/                      # Local SQLite database directory
+├── reports/                   # Exported investigation reports
+└── uploads/                   # Staged upload cache
 ```
 
 ---
 
-## 📊 Supported Input Types
+## 🔒 Security Information
 
-| Type | Example |
-|---|---|
-| Email | `john@example.com` |
-| Username | `johndoe` |
-| Domain | `example.com` |
-| IPv4 | `192.168.1.1` |
-| IPv6 | `2001:db8::1` |
-| URL | `https://example.com` |
-| Onion URL | `http://abc123.onion` |
-| BTC Wallet | `1A1z7a...` |
-| ETH Wallet | `0x742d35...` |
-| SOL Wallet | `7EcDhSYGxXyscszYEp35KHN8vvw3svAuLKTzXwCFLtV` |
-| MD5 Hash | `5f4dcc3b5aa765d61d8327de...` |
-| SHA256 Hash | `ef92b778bafe771e89245b89...` |
-| Phone | `+15551234567` |
+- **API Keys & Privacy:** Never commit your `.env` file to version control. All external requests use safe, non-invasive OSINT sources.
+- **Local Isolation:** The web server runs on local loopback (`127.0.0.1:5000`) by default. Do not expose unauthenticated instances to public networks.
+- **Rate Limits & API Quotas:** Several modules query public endpoints with built-in rate-limiting. Supplying custom API keys enhances throughput and quota thresholds.
 
 ---
 
-## 🔒 Security & Privacy
+## ⚠️ Limitations
 
-- Store all API keys in `.env` — never commit secrets to version control.
-- The platform runs locally; do not expose port 5000 directly to the internet.
-- All OSINT queries target only public data sources or APIs with valid keys.
-- Respect rate limits of upstream APIs; use API keys to increase allowances.
+- **Tor Connectivity:** Dark web lookups depend on the Ahmia public indexer; active SOCKS5 proxying requires a locally running Tor daemon (`127.0.0.1:9050`).
+- **Image Intelligence:** EXIF GPS coordinates are extracted when present; most major social networks strip EXIF upon upload. Perceptual hashing (`pHash`) is used for platform correlation.
+- **Upstream Web Changes:** Third-party platform profile endpoints may alter response schemas over time.
+
+---
+
+## 🗺️ Roadmap
+
+- [ ] **AI-Powered Entity Inference:** Automatic entity linking using local LLM inference.
+- [ ] **Neo4j Graph Database Backend:** Optional export to enterprise graph databases.
+- [ ] **Automated Recon Scheduling:** Cron-like periodic monitoring for target credential leaks.
+- [ ] **Custom Plugin Builder:** Dynamic hot-loading of third-party Python OSINT scripts.
+- [ ] **Export to PDF:** Native PDF rendering engine for generated threat reports.
+
+---
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome!
+
+1. Fork the Project (`git checkout -b feature/AmazingFeature`)
+2. Commit your Changes (`git commit -m 'feat: Add some AmazingFeature'`)
+3. Push to the Branch (`git push origin feature/AmazingFeature`)
+4. Open a Pull Request
 
 ---
 
 ## 📄 License
 
-**Tri-Netra** is distributed under the MIT License.
+Distributed under the **MIT License**. See `LICENSE` for more information.
+
+---
+
+## 📬 Author & Contact
+
+**Sarif Tachamo**
+- **GitHub:** [@sariftachamo-9](https://github.com/sariftachamo-9)
+- **Repository:** [https://github.com/sariftachamo-9/Tri-Netra-OSINT](https://github.com/sariftachamo-9/Tri-Netra-OSINT)
