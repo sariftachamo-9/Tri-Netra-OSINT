@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tri-Netra OSINT — Advanced Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="brand">
+            <span class="brand-icon">👁️</span>
+            <span>Tri-Netra OSINT PRO</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/" class="active">Dashboard</a></li>
+            <li><a href="/cases">Cases</a></li>
+            <li><a href="/modules">Modules</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <h1 class="hero-title">Next-Gen Intelligence & Link Recon Platform</h1>
+            <p class="hero-subtitle">Investigate Domain, IP, Email, Username, Hash, Onion URL, or Crypto Addresses instantly.</p>
+            
+            <form id="search-form" class="search-box">
+                <input type="text" id="target-input" class="search-input" placeholder="Enter target (e.g. example.com, 8.8.8.8, admin@domain.com, btc_address)..." required>
+                <button type="submit" class="btn-primary">
+                    <span>Scan Target</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- Stats Grid -->
+        <section class="stats-grid">
+            <div class="glass-card stat-card">
+                <div class="stat-icon">📊</div>
+                <div>
+                    <div id="stat-total" class="stat-val">0</div>
+                    <div class="stat-lbl">Total Investigations</div>
+                </div>
+            </div>
+            <div class="glass-card stat-card">
+                <div class="stat-icon">⚡</div>
+                <div>
+                    <div id="stat-running" class="stat-val">0</div>
+                    <div class="stat-lbl">Active Scans</div>
+                </div>
+            </div>
+            <div class="glass-card stat-card">
+                <div class="stat-icon">✅</div>
+                <div>
+                    <div id="stat-completed" class="stat-val">0</div>
+                    <div class="stat-lbl">Completed Intel Reports</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Investigations Table -->
+        <section class="glass-card">
+            <div class="section-header">
+                <h2 class="section-title">Active & Recent Investigations</h2>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Target Seed</th>
+                            <th>Classified Type</th>
+                            <th>Status</th>
+                            <th>Risk Score</th>
+                            <th>Date Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="investigations-tbody">
+                        <!-- Loaded dynamically via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Active Scan Modal -->
+    <div id="active-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); z-index: 1000; align-items: center; justify-content: center;">
+        <div class="glass-card" style="width: 500px; text-align: center;">
+            <h3 style="margin-bottom: 1rem;">Executing Intelligence Pipeline</h3>
+            <p id="modal-target" style="color: var(--accent-cyan); font-family: monospace; font-size: 1.2rem; margin-bottom: 1.5rem;"></p>
+            <div class="progress-container" style="margin-bottom: 1rem;">
+                <div id="modal-pbar" class="progress-bar"></div>
+            </div>
+            <p id="modal-status-text" style="color: var(--text-muted); font-size: 0.95rem;"></p>
+        </div>
+    </div>
+
+    <footer>
+        <p>Tri-Netra OSINT Platform v3.5.0-PRO &copy; 2026. Unified Threat Intelligence Engine.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

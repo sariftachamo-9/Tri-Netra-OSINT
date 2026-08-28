@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Locker — Tri-Netra OSINT</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="brand">
+            <span class="brand-icon">👁️</span>
+            <span>Tri-Netra Cases</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/">Dashboard</a></li>
+            <li><a href="/cases" class="active">Cases</a></li>
+            <li><a href="/modules">Modules</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <section class="glass-card" style="margin-bottom: 2rem;">
+            <div class="section-header">
+                <h2>Create New Investigation Case</h2>
+            </div>
+            <form id="create-case-form" style="display: flex; gap: 1rem;">
+                <input type="text" id="case-name" class="search-input" style="background: rgba(0,0,0,0.3); border: 1px solid var(--border-color);" placeholder="Case Title (e.g. Operation Darknet-Alpha)" required>
+                <input type="text" id="case-desc" class="search-input" style="background: rgba(0,0,0,0.3); border: 1px solid var(--border-color);" placeholder="Description / Tags">
+                <button type="submit" class="btn-primary">Create Case</button>
+            </form>
+        </section>
+
+        <section class="glass-card">
+            <h2 class="section-title">Active Cases</h2>
+            <div class="table-container" style="margin-top: 1rem;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Case ID</th>
+                            <th>Case Name</th>
+                            <th>Status</th>
+                            <th>Investigations Count</th>
+                            <th>Date Created</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cases-tbody">
+                        <tr><td colspan="5" style="text-align: center; color: var(--text-muted);">No cases logged. Create one above to organize targets.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', loadCases);
+        async function loadCases() {
+            try {
+                const resp = await fetch('/api/v1/cases');
+                const data = await resp.json();
+                if (data.status === 'success' && data.data.length > 0) {
+                    const tbody = document.getElementById('cases-tbody');
+                    tbody.innerHTML = data.data.map(c => `
+                        <tr>
+                            <td><code style="color: var(--accent-cyan);">${c.id.substring(0,8)}</code></td>
+                            <td><strong>${c.name}</strong></td>
+                            <td><span class="badge badge-success">${c.status}</span></td>
+                            <td>${c.investigations_count}</td>
+                            <td>${new Date(c.created_at).toLocaleDateString()}</td>
+                        </tr>
+                    `).join('');
+                }
+            } catch(e) {}
+        }
+    </script>
+</body>
+</html>

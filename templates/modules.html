@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSINT Modules Registry — Tri-Netra OSINT</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="brand">
+            <span class="brand-icon">👁️</span>
+            <span>Tri-Netra Modules</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/">Dashboard</a></li>
+            <li><a href="/cases">Cases</a></li>
+            <li><a href="/modules" class="active">Modules</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <section class="glass-card" style="margin-bottom: 2rem;">
+            <h2 class="section-title">Built-In OSINT Modules</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Active modules configured and ready for intelligence gathering.</p>
+            <div id="modules-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
+                <!-- Loaded dynamically -->
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const resp = await fetch('/api/v1/modules');
+                const data = await resp.json();
+                if (data.status === 'success') {
+                    const grid = document.getElementById('modules-grid');
+                    grid.innerHTML = data.modules.map(m => `
+                        <div class="glass-card" style="border-left: 4px solid var(--accent-cyan);">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                <h3 style="color: var(--text-main);">${m.name}</h3>
+                                <span class="badge badge-success">ACTIVE</span>
+                            </div>
+                            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">${m.description}</p>
+                            <div>
+                                <small style="color: var(--accent-blue);">Supported Targets:</small>
+                                <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px;">
+                                    ${m.supported_inputs.map(i => `<span class="badge" style="background: rgba(255,255,255,0.05);">${i}</span>`).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            } catch(e) {}
+        });
+    </script>
+</body>
+</html>
